@@ -1,0 +1,2 @@
+../Core/Src/RTC_Lib/RTC_Lib.c:12:6:Set_RTC_Time	40	static
+../Core/Src/RTC_Lib/RTC_Lib.c:42:6:Get_RTC_Time	40	static

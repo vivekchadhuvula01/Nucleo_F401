@@ -1,0 +1,6 @@
+../Core/Src/UART_Slave_Lib/delay.c:23:6:DELAY_us	2
+../Core/Src/UART_Slave_Lib/delay.c:33:6:DELAY_100us	2
+../Core/Src/UART_Slave_Lib/delay.c:42:6:DELAY_1ms_ISR_Cntr	2
+../Core/Src/UART_Slave_Lib/delay.c:50:6:Delay_Onems	3
+../Core/Src/UART_Slave_Lib/delay.c:57:6:Delay_1us	2
+../Core/Src/UART_Slave_Lib/delay.c:63:6:TimingDelay_Decrement	2
