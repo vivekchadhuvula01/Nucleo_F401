@@ -12,7 +12,7 @@
 
 void I2C_Slave_Init(void);
 
-void I2C_Slave_While_Loop_Fn(struct I2C_Ctrl_Struct *I2Cx_Slave_Ctrl);
+void I2C_Slave_While_Loop_Fn(struct I2C_Ctrl_Struct *I2Cx_Slave_Ctrl);   //not required
 
 unsigned char I2C_crcFast(volatile unsigned char message[],uint32_t nbyte);
 
@@ -25,8 +25,6 @@ void I2C_Slave_ISR_Program(struct I2C_Ctrl_Struct *I2Cx_Slave_Ctrl);
 void I2C_Slave_Cntrs_1ms_ISR_Fn(struct I2C_Ctrl_Struct *I2Cx_Slave_Ctrl);
 
 void I2C_Slave_Diagnosis_1ms_ISR_Fn(struct I2C_Ctrl_Struct *I2Cx_Slave_Ctrl);
-
-void I2C_Slave_Send_Init(struct I2C_Ctrl_Struct *I2Cx_Slave_Ctrl,uint16_t Send_Arr_Len);
 
 
 //*********************************************************************************************************************************************************************************************************//

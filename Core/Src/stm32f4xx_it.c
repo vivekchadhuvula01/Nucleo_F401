@@ -201,19 +201,6 @@ void SysTick_Handler(void)
 /******************************************************************************/
 
 /**
-  * @brief This function handles Window watchdog interrupt.
-  */
-void WWDG_IRQHandler(void)
-{
-  /* USER CODE BEGIN WWDG_IRQn 0 */
-
-  /* USER CODE END WWDG_IRQn 0 */
-  /* USER CODE BEGIN WWDG_IRQn 1 */
-
-  /* USER CODE END WWDG_IRQn 1 */
-}
-
-/**
   * @brief This function handles I2C1 event interrupt.
   */
 void I2C1_EV_IRQHandler(void)
@@ -247,6 +234,11 @@ void I2C1_EV_IRQHandler(void)
 	//STOP condition
 	if(LL_I2C_IsActiveFlag_STOP(I2C_Slave_Ctrl.I2Cx)){
 		LL_I2C_ClearFlag_STOP(I2C_Slave_Ctrl.I2Cx);
+		I2C_Slave_Ctrl.Recv_Arr_Index  = 0;
+		I2C_Slave_Ctrl.I2C_Busy_Flag    = 0;
+		I2C_Slave_Ctrl.Recv_Cmplt       = 1;
+		I2C_Slave_Ctrl.Send_Arr_Index  = 0;
+		I2C_Slave_Ctrl.Rx_Ready          = 1;
 		return;
 	}
 
@@ -267,6 +259,7 @@ void I2C1_ER_IRQHandler(void)
 
 	if (LL_I2C_IsActiveFlag_AF(I2C1)) LL_I2C_ClearFlag_AF(I2C1);
 	if (LL_I2C_IsActiveFlag_STOP(I2C1)) LL_I2C_ClearFlag_STOP(I2C1);
+	I2C_Slave_Ctrl.Send_Enable = 0;
   /* USER CODE END I2C1_ER_IRQn 0 */
   /* USER CODE BEGIN I2C1_ER_IRQn 1 */
 

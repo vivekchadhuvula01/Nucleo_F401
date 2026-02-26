@@ -21,7 +21,6 @@
 #include "i2c.h"
 #include "rtc.h"
 #include "usart.h"
-#include "wwdg.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -94,15 +93,18 @@ int main(void)
   MX_USART2_UART_Init();
   MX_I2C1_Init();
   MX_RTC_Init();
-  MX_WWDG_Init();
   /* USER CODE BEGIN 2 */
   I2C_Slave_Init();
   /* USER CODE END 2 */
+
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+
+	  I2C_Slave_While_Loop_Fn(&I2C_Slave_Ctrl);
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
